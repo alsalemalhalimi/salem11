@@ -1,620 +1,471 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>سالم الحالمي | الصفحة الشخصية</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <title>القوائم المترابطة - Linked List</title>
+    
+    <!-- مكتبة Prism.js لتلوين الكود -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Cairo', sans-serif;
-        }
-        
-         :root {
-            --primary: #2c3e50;
-            --secondary: #3498db;
-            --accent: #e74c3c;
-            --light: #ecf0f1;
-            --dark: #1a2530;
-        }
-        
         body {
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-            color: var(--dark);
-            line-height: 1.6;
-            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 5px;
         }
-        /* الهيدر */
-        
-        header {
-            background: var(--primary);
-            color: white;
-            padding: 20px 0;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
+        p.subtitle {
+            color: #7f8c8d;
+            margin-top: 0;
+            margin-bottom: 20px;
         }
-        
-        .header-content {
+
+        /* تنسيق صندوق الكود */
+        .code-container {
+            width: 95%;
+            max-width: 1000px;
+            background: #1e1e1e;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+            direction: ltr; /* الكود يكون من اليسار لليمين */
+            margin-bottom: 40px;
+        }
+        .header {
+            background: #2d2d2d;
+            color: #ccc;
+            padding: 10px 20px;
+            font-size: 14px;
+            border-bottom: 1px solid #444;
+        }
+        pre[class*="language-"] {
+            margin: 0;
+            padding: 20px;
+            max-height: 60vh;
+            overflow-y: auto;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        /* تنسيق قسم شرح الدوال */
+        .explanations-section {
+            width: 95%;
+            max-width: 1000px;
+            margin-bottom: 50px;
+        }
+        .explanations-section h2 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        /* تنسيق البطاقات التفاعلية (Accordion) */
+        details {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 15px;
+            overflow: hidden;
+            border: 1px solid #e0e0e0;
+            transition: all 0.3s ease;
+        }
+        details:hover {
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+        summary {
+            padding: 15px 20px;
+            font-weight: bold;
+            font-size: 18px;
+            color: #2980b9;
+            cursor: pointer;
+            list-style: none; /* إخفاء السهم الافتراضي */
             display: flex;
             justify-content: space-between;
             align-items: center;
+            background: #f8f9fa;
+            direction: ltr; /* اسم الدالة يظهر بشكل صحيح بالإنجليزية */
+        }
+        summary::-webkit-details-marker {
+            display: none;
+        }
+        summary::after {
+            content: '+';
+            font-size: 24px;
+            color: #3498db;
+            font-weight: normal;
+        }
+        details[open] summary::after {
+            content: '-';
+        }
+        details[open] summary {
+            background: #eaf2f8;
+            border-bottom: 1px solid #d4e6f1;
+        }
+        .details-content {
+            padding: 20px;
+            line-height: 1.6;
+            font-size: 16px;
         }
         
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-        
-        .logo h1 {
-            font-size: 2rem;
-            background: linear-gradient(45deg, var(--secondary), var(--accent));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            font-weight: 700;
-        }
-        
-        .logo-icon {
-            font-size: 2.5rem;
-            color: var(--secondary);
-        }
-        
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 30px;
-        }
-        
-        nav a {
+        .badge {
+            background: #e74c3c;
             color: white;
-            text-decoration: none;
-            font-size: 1.1rem;
-            padding: 8px 16px;
-            border-radius: 5px;
-            transition: all 0.3s;
-        }
-        
-        nav a:hover {
-            background: var(--secondary);
-            transform: translateY(-3px);
-        }
-        /* القسم الرئيسي */
-        
-        .hero {
-            padding: 100px 0;
-            text-align: center;
-            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7)), url('https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
-            background-size: cover;
-            background-position: center;
-        }
-        
-        .profile-img {
-            width: 200px;
-            height: 200px;
-            border-radius: 50%;
-            border: 5px solid var(--secondary);
-            margin: 0 auto 30px;
-            background: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 80px;
-            color: var(--primary);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-        }
-        
-        .hero h2 {
-            font-size: 3rem;
-            margin-bottom: 20px;
-            color: var(--primary);
-        }
-        
-        .tagline {
-            font-size: 1.5rem;
-            color: var(--accent);
-            margin-bottom: 30px;
-        }
-        
-        .cta-buttons {
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-            margin-top: 40px;
-        }
-        
-        .btn {
-            padding: 12px 30px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .btn-primary {
-            background: var(--secondary);
-            color: white;
-        }
-        
-        .btn-secondary {
-            background: transparent;
-            color: var(--secondary);
-            border: 2px solid var(--secondary);
-        }
-        
-        .btn:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-        }
-        /* الأقسام */
-        
-        section {
-            padding: 80px 0;
-        }
-        
-        .section-title {
-            text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 50px;
-            color: var(--primary);
-            position: relative;
-        }
-        
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100px;
-            height: 4px;
-            background: var(--accent);
-            border-radius: 2px;
-        }
-        /* المهارات */
-        
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            margin-top: 40px;
-        }
-        
-        .skill-card {
-            background: white;
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s;
-        }
-        
-        .skill-card:hover {
-            transform: translateY(-10px);
-        }
-        
-        .skill-icon {
-            font-size: 3rem;
-            color: var(--secondary);
-            margin-bottom: 20px;
-        }
-        /* المشاريع */
-        
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 40px;
-            margin-top: 40px;
-        }
-        
-        .project-card {
-            background: white;
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            transition: all 0.3s;
-        }
-        
-        .project-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
-        }
-        
-        .project-img {
-            height: 200px;
-            background: linear-gradient(45deg, var(--primary), var(--secondary));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 4rem;
-        }
-        
-        .project-content {
-            padding: 25px;
-        }
-        /* التواصل */
-        
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 30px;
-            margin-top: 40px;
-        }
-        
-        .contact-card {
-            background: white;
-            padding: 30px;
-            border-radius: 15px;
-            text-align: center;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-        }
-        
-        .contact-icon {
-            font-size: 2.5rem;
-            color: var(--secondary);
-            margin-bottom: 20px;
-        }
-        /* الفوتر */
-        
-        footer {
-            background: var(--primary);
-            color: white;
-            padding: 40px 0;
-            text-align: center;
-        }
-        
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            margin: 30px 0;
-        }
-        
-        .social-icon {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            color: white;
-            transition: all 0.3s;
-            text-decoration: none;
-        }
-        
-        .social-icon:hover {
-            background: var(--secondary);
-            transform: translateY(-5px);
-        }
-        /* التجاوب */
-        
-        @media (max-width: 768px) {
-            .header-content {
-                flex-direction: column;
-                gap: 20px;
-            }
-            nav ul {
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-            .hero h2 {
-                font-size: 2.2rem;
-            }
-            .cta-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-right: 10px;
+            direction: ltr;
+            display: inline-block;
         }
     </style>
 </head>
-
 <body>
-    <!-- الهيدر -->
-    <header>
-        <div class="container">
-            <div class="header-content">
-                <div class="logo">
-                    <i class="fas fa-code logo-icon"></i>
-                    <h1>سالم الحالمي</h1>
-                </div>
-                <nav>
-                    <ul>
-                        <li><a href="#home">الرئيسية</a></li>
-                        <li><a href="#about">عنّي</a></li>
-                        <li><a href="#skills">المهارات</a></li>
-                        <li><a href="#projects">المشاريع</a></li>
-                        <li><a href="#contact">التواصل</a></li>
-                    </ul>
-                </nav>
+
+    <h1>هياكل البيانات: القوائم المترابطة (Linked List)</h1>
+    <p class="subtitle">برنامج شامل بلغة C++ يحتوي على جميع العمليات الأساسية</p>
+
+    <!-- صندوق الكود -->
+    <div class="code-container">
+        <div class="header">main.cpp</div>
+        <pre><code class="language-cpp">
+#include &lt;iostream&gt;
+using namespace std;
+
+// 1. تعريف العقدة (Node)
+struct Node {
+    int data;       // البيانات
+    Node* next;     // مؤشر للعقدة التالية
+};
+
+// 2. تعريف فئة القائمة المترابطة
+class LinkedList {
+private:
+    Node* head; // مؤشر الرأس (بداية القائمة)
+
+public:
+    // المُنشئ (Constructor): يبدأ القائمة فارغة
+    LinkedList() {
+        head = nullptr;
+    }
+
+    // المُدمر (Destructor): لتحرير الذاكرة عند إغلاق البرنامج
+    ~LinkedList() {
+        Node* current = head;
+        while (current != nullptr) {
+            Node* next = current->next;
+            delete current;
+            current = next;
+        }
+    }
+
+    // --- الإضافة ---
+    void insertAtBeginning(int value) {
+        Node* newNode = new Node;
+        newNode->data = value;
+        newNode->next = head; 
+        head = newNode;       
+        cout &lt;&lt; "&gt;&gt; Added " &lt;&lt; value &lt;&lt; " at the beginning.\n";
+    }
+
+    void insertAtEnd(int value) {
+        Node* newNode = new Node;
+        newNode->data = value;
+        newNode->next = nullptr;
+
+        if (head == nullptr) { 
+            head = newNode;
+        } else {
+            Node* temp = head;
+            while (temp->next != nullptr) { 
+                temp = temp->next;
+            }
+            temp->next = newNode;
+        }
+        cout &lt;&lt; "&gt;&gt; Added " &lt;&lt; value &lt;&lt; " at the end.\n";
+    }
+
+    void insertAtPosition(int value, int pos) {
+        if (pos &lt; 1) {
+            cout &lt;&lt; "&gt;&gt; Invalid position!\n";
+            return;
+        }
+        if (pos == 1) {
+            insertAtBeginning(value);
+            return;
+        }
+
+        Node* newNode = new Node;
+        newNode->data = value;
+
+        Node* temp = head;
+        for (int i = 1; i &lt; pos - 1 &amp;&amp; temp != nullptr; i++) {
+            temp = temp->next;
+        }
+
+        if (temp == nullptr) {
+            cout &lt;&lt; "&gt;&gt; Position out of bounds!\n";
+            delete newNode; 
+        } else {
+            newNode->next = temp->next;
+            temp->next = newNode;
+            cout &lt;&lt; "&gt;&gt; Added " &lt;&lt; value &lt;&lt; " at position " &lt;&lt; pos &lt;&lt; ".\n";
+        }
+    }
+
+    // --- الحذف ---
+    void deleteFromBeginning() {
+        if (head == nullptr) {
+            cout &lt;&lt; "&gt;&gt; List is empty!\n";
+            return;
+        }
+        Node* temp = head;
+        head = head->next;
+        cout &lt;&lt; "&gt;&gt; Deleted " &lt;&lt; temp->data &lt;&lt; " from beginning.\n";
+        delete temp;
+    }
+
+    void deleteFromEnd() {
+        if (head == nullptr) {
+            cout &lt;&lt; "&gt;&gt; List is empty!\n";
+            return;
+        }
+        if (head->next == nullptr) { 
+            cout &lt;&lt; "&gt;&gt; Deleted " &lt;&lt; head->data &lt;&lt; " from end.\n";
+            delete head;
+            head = nullptr;
+            return;
+        }
+
+        Node* temp = head;
+        while (temp->next->next != nullptr) { 
+            temp = temp->next;
+        }
+        Node* lastNode = temp->next;
+        cout &lt;&lt; "&gt;&gt; Deleted " &lt;&lt; lastNode->data &lt;&lt; " from end.\n";
+        delete lastNode;
+        temp->next = nullptr;
+    }
+
+    void deleteByValue(int value) {
+        if (head == nullptr) {
+            cout &lt;&lt; "&gt;&gt; List is empty!\n";
+            return;
+        }
+        
+        if (head->data == value) {
+            deleteFromBeginning();
+            return;
+        }
+
+        Node* temp = head;
+        Node* prev = nullptr;
+
+        while (temp != nullptr &amp;&amp; temp->data != value) {
+            prev = temp;
+            temp = temp->next;
+        }
+
+        if (temp == nullptr) {
+            cout &lt;&lt; "&gt;&gt; Value " &lt;&lt; value &lt;&lt; " not found!\n";
+        } else {
+            prev->next = temp->next;
+            cout &lt;&lt; "&gt;&gt; Deleted " &lt;&lt; value &lt;&lt; " from the list.\n";
+            delete temp;
+        }
+    }
+
+    // --- البحث والطباعة ---
+    void search(int value) {
+        Node* temp = head;
+        int pos = 1;
+        while (temp != nullptr) {
+            if (temp->data == value) {
+                cout &lt;&lt; "&gt;&gt; Value " &lt;&lt; value &lt;&lt; " found at position " &lt;&lt; pos &lt;&lt; ".\n";
+                return;
+            }
+            temp = temp->next;
+            pos++;
+        }
+        cout &lt;&lt; "&gt;&gt; Value " &lt;&lt; value &lt;&lt; " not found in the list.\n";
+    }
+
+    void display() {
+        if (head == nullptr) {
+            cout &lt;&lt; "&gt;&gt; List is empty.\n";
+            return;
+        }
+        Node* temp = head;
+        cout &lt;&lt; "&gt;&gt; List: ";
+        while (temp != nullptr) {
+            cout &lt;&lt; "[" &lt;&lt; temp->data &lt;&lt; "] -&gt; ";
+            temp = temp->next;
+        }
+        cout &lt;&lt; "NULL\n";
+    }
+
+    void countNodes() {
+        int count = 0;
+        Node* temp = head;
+        while (temp != nullptr) {
+            count++;
+            temp = temp->next;
+        }
+        cout &lt;&lt; "&gt;&gt; Total elements: " &lt;&lt; count &lt;&lt; "\n";
+    }
+};
+
+int main() {
+    LinkedList list;
+    int choice, value, pos;
+
+    do {
+        cout &lt;&lt; "\n========== Linked List Menu ==========\n";
+        cout &lt;&lt; "1. Insert at Beginning\n";
+        cout &lt;&lt; "2. Insert at End\n";
+        cout &lt;&lt; "3. Insert at Position\n";
+        cout &lt;&lt; "4. Delete from Beginning\n";
+        cout &lt;&lt; "5. Delete from End\n";
+        cout &lt;&lt; "6. Delete by Value\n";
+        cout &lt;&lt; "7. Search for Value\n";
+        cout &lt;&lt; "8. Display List\n";
+        cout &lt;&lt; "9. Count Elements\n";
+        cout &lt;&lt; "0. Exit\n";
+        cout &lt;&lt; "======================================\n";
+        cout &lt;&lt; "Enter your choice: ";
+        cin &gt;&gt; choice;
+
+        switch (choice) {
+            case 1: cout &lt;&lt; "Enter value: "; cin &gt;&gt; value; list.insertAtBeginning(value); break;
+            case 2: cout &lt;&lt; "Enter value: "; cin &gt;&gt; value; list.insertAtEnd(value); break;
+            case 3: cout &lt;&lt; "Enter value: "; cin &gt;&gt; value; cout &lt;&lt; "Enter position: "; cin &gt;&gt; pos; list.insertAtPosition(value, pos); break;
+            case 4: list.deleteFromBeginning(); break;
+            case 5: list.deleteFromEnd(); break;
+            case 6: cout &lt;&lt; "Enter value to delete: "; cin &gt;&gt; value; list.deleteByValue(value); break;
+            case 7: cout &lt;&lt; "Enter value to search: "; cin &gt;&gt; value; list.search(value); break;
+            case 8: list.display(); break;
+            case 9: list.countNodes(); break;
+            case 0: cout &lt;&lt; "Exiting program. Goodbye!\n"; break;
+            default: cout &lt;&lt; "Invalid choice! Try again.\n";
+        }
+    } while (choice != 0);
+
+    return 0;
+}
+        </code></pre>
+    </div>
+
+    <!-- قسم شرح الدوال -->
+    <div class="explanations-section">
+        <center><h2>📚 شرح الدوال بالتفصيل</h2></center>
+        <p style="text-align: center; color: #7f8c8d;">اضغط على اسم الدالة لعرض شرحها وتعقيدها الزمني</p>
+
+        <!-- 1. الإضافة في البداية -->
+        <details>
+            <summary>insertAtBeginning(value) <span class="badge">O(1)</span></summary>
+            <div class="details-content">
+                <p><strong>الوظيفة:</strong> تضيف عقدة جديدة في مقدمة القائمة لتصبح هي الرأس الجديد (Head).</p>
+                <p><strong>كيف تعمل:</strong> نقوم بإنشاء العقدة الجديدة، ونجعل مؤشرها <code>next</code> يشير إلى العقدة التي كانت الرأس سابقاً، ثم نقوم بتحديث مؤشر الرأس <code>head</code> ليشير إلى العقدة الجديدة.</p>
+                <p><strong>التعقيد الزمني:</strong> <code>O(1)</code> (وقت ثابت)، لأننا لا نمر على القائمة، بل نغير مؤشرين فقط.</p>
             </div>
-        </div>
-    </header>
+        </details>
 
-    <!-- القسم الرئيسي -->
-    <section id="home" class="hero">
-        <div class="container">
-            <div class="profile-img">
-                <i class="fas fa-user"></i>
+        <!-- 2. الإضافة في النهاية -->
+        <details>
+            <summary>insertAtEnd(value) <span class="badge">O(n)</span></summary>
+            <div class="details-content">
+                <p><strong>الوظيفة:</strong> تضيف عقدة جديدة في نهاية القائمة (قبل NULL مباشرة).</p>
+                <p><strong>كيف تعمل:</strong> إذا كانت القائمة فارغة، تصبح العقدة الجديدة هي الرأس. إذا لم تكن فارغة، نستخدم مؤشراً مؤقتاً <code>temp</code> ليمر على جميع العقد حتى يصل إلى آخر عقدة (التي يشير مؤشرها إلى <code>nullptr</code>)، ثم نجعل مؤشرها يشير إلى العقدة الجديدة.</p>
+                <p><strong>التعقيد الزمني:</strong> <code>O(n)</code> (وقت خطي)، لأننا قد نضطر للمرور على كل عناصر القائمة للوصول للنهاية.</p>
             </div>
-            <h2>سالم الحالمي</h2>
-            <p class="tagline">مطور ويب | مصمم | مطوّر تطبيقات</p>
-            <p style="font-size: 1.2rem; max-width: 800px; margin: 0 auto;">
-                أهلاً بكم في موقعي الشخصي. أنا متخصص في تطوير الويب وتصميم واجهات المستخدم، أسعى دائماً لإنشاء تجارب رقمية استثنائية تلبي احتياجات المستخدمين.
-            </p>
-            <div class="cta-buttons">
-                <a href="#projects" class="btn btn-primary">
-                    <i class="fas fa-briefcase"></i> مشاهدة أعمالي
-                </a>
-                <a href="#contact" class="btn btn-secondary">
-                    <i class="fas fa-envelope"></i> تواصل معي
-                </a>
+        </details>
+
+        <!-- 3. الإضافة في موقع محدد -->
+        <details>
+            <summary>insertAtPosition(value, pos) <span class="badge">O(n)</span></summary>
+            <div class="details-content">
+                <p><strong>الوظيفة:</strong> تضيف عقدة في موقع (فهرس) محدد.</p>
+                <p><strong>كيف تعمل:</strong> نمر بالعقد حتى نصل إلى العقدة السابقة للموقع المطلوب (الموقع pos - 1). ثم نجعل العقدة الجديدة تشير إلى العقدة التي تليها، ثم نجعل العقدة السابقة تشير إلى العقدة الجديدة. (يجب أن نربط الجديد بالقديم، ثم القديم بالجديد لئلا نفقد باقي القائمة).</p>
+                <p><strong>التعقيد الزمني:</strong> <code>O(n)</code>، لأننا نحتاج للمرور للوصول للموقع المطلوب.</p>
             </div>
-        </div>
-    </section>
+        </details>
 
-    <!-- عني -->
-    <section id="about">
-        <div class="container">
-            <h2 class="section-title">عنّي</h2>
-            <div style="background: white; padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
-                <div style="display: flex; gap: 40px; align-items: center; flex-wrap: wrap;">
-                    <div style="flex: 1; min-width: 300px;">
-                        <h3 style="color: var(--secondary); margin-bottom: 20px; font-size: 1.8rem;">سيرة ذاتية</h3>
-                        <p style="margin-bottom: 15px;">
-                            مطور ومبرمج شغوف بالتكنولوجيا، أتمتع بخبرة في مختلف مجالات تطوير الويب. أسعى دائماً لتطوير مهاراتي وتعلم التقنيات الحديثة.
-                        </p>
-                        <p style="margin-bottom: 15px;">
-                            أعتقد أن التكنولوجيا يجب أن تكون أداة لتحسين حياة الناس، ولهذا أركز على إنشاء حلول عملية وسهلة الاستخدام.
-                        </p>
-                        <p>
-                            "العلم ليس سوى إعادة ترتيب لتفكيرك اليومي." - ألبرت أينشتاين
-                        </p>
-                    </div>
-                    <div style="flex: 1; min-width: 300px;">
-                        <h3 style="color: var(--secondary); margin-bottom: 20px; font-size: 1.8rem;">المعلومات الشخصية</h3>
-                        <ul style="list-style: none;">
-                            <li style="padding: 10px 0; border-bottom: 1px solid #eee;">
-                                <strong>الاسم:</strong> سالم الحالمي
-                            </li>
-                            <li style="padding: 10px 0; border-bottom: 1px solid #eee;">
-                                <strong>التخصص:</strong> تطوير الويب والتطبيقات
-                            </li>
-                            <li style="padding: 10px 0; border-bottom: 1px solid #eee;">
-                                <strong>الخبرة:</strong> +3 سنوات
-                            </li>
-                            <li style="padding: 10px 0; border-bottom: 1px solid #eee;">
-                                <strong>اللغات:</strong> العربية، الإنجليزية
-                            </li>
-                            <li style="padding: 10px 0;">
-                                <strong>المكان:</strong> اليمن
-                            </li>
-                        </ul>
-                    </div>
-                </div>
+        <!-- 4. الحذف من البداية -->
+        <details>
+            <summary>deleteFromBeginning() <span class="badge">O(1)</span></summary>
+            <div class="details-content">
+                <p><strong>الوظيفة:</strong> تحذف أول عقدة في القائمة.</p>
+                <p><strong>كيف تعمل:</strong> نحفظ العقدة الأولى في مؤشر مؤقت، ثم نحرك مؤشر الرأس <code>head</code> ليشير إلى العقدة الثانية، ثم نستخدم <code>delete</code> لمسح العقدة الأولى من الذاكرة.</p>
+                <p><strong>التعقيد الزمني:</strong> <code>O(1)</code>، لأننا نغير مؤشر الرأس فقط ونحذف العقدة.</p>
             </div>
-        </div>
-    </section>
+        </details>
 
-    <!-- المهارات -->
-    <section id="skills" style="background: #f8f9fa;">
-        <div class="container">
-            <h2 class="section-title">مهاراتي</h2>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <i class="fas fa-code skill-icon"></i>
-                    <h3>تطوير الويب</h3>
-                    <p>HTML5, CSS3, JavaScript, React, Vue.js, Node.js</p>
-                    <div style="background: #eee; height: 8px; border-radius: 4px; margin-top: 15px;">
-                        <div style="width: 90%; height: 100%; background: var(--secondary); border-radius: 4px;"></div>
-                    </div>
-                </div>
-
-                <div class="skill-card">
-                    <i class="fas fa-palette skill-icon"></i>
-                    <h3>تصميم UI/UX</h3>
-                    <p>Figma, Adobe XD, تصميم تجربة المستخدم، واجهات تفاعلية</p>
-                    <div style="background: #eee; height: 8px; border-radius: 4px; margin-top: 15px;">
-                        <div style="width: 85%; height: 100%; background: var(--secondary); border-radius: 4px;"></div>
-                    </div>
-                </div>
-
-                <div class="skill-card">
-                    <i class="fas fa-mobile-alt skill-icon"></i>
-                    <h3>تطبيقات الجوال</h3>
-                    <p>React Native, تطبيقات هجينة، تصميم متجاوب</p>
-                    <div style="background: #eee; height: 8px; border-radius: 4px; margin-top: 15px;">
-                        <div style="width: 80%; height: 100%; background: var(--secondary); border-radius: 4px;"></div>
-                    </div>
-                </div>
+        <!-- 5. الحذف من النهاية -->
+        <details>
+            <summary>deleteFromEnd() <span class="badge">O(n)</span></summary>
+            <div class="details-content">
+                <p><strong>الوظيفة:</strong> تحذف آخر عقدة في القائمة.</p>
+                <p><strong>كيف تعمل:</strong> إذا كانت هناك عقدة واحدة، نحذفها ونترك الرأس فارغاً. إذا كان هناك أكثر، نمر حتى العقدة "قبل الأخيرة"، ثم نجعل مؤشرها يشير إلى <code>nullptr</code> بدلاً من العقدة الأخيرة، ثم نحذف العقدة الأخيرة.</p>
+                <p><strong>التعقيد الزمني:</strong> <code>O(n)</code>، لأننا نمشي حتى نهاية القائمة للوصول للعقدة قبل الأخيرة.</p>
             </div>
-        </div>
-    </section>
+        </details>
 
-    <!-- المشاريع -->
-    <section id="projects">
-        <div class="container">
-            <h2 class="section-title">مشاريعي</h2>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-img">
-                        <i class="fas fa-shopping-cart"></i>
-                    </div>
-                    <div class="project-content">
-                        <h3>متجر إلكتروني</h3>
-                        <p>منصة تسوق إلكترونية متكاملة مع نظام دفع وإدارة مخزون</p>
-                        <div style="margin-top: 20px;">
-                            <span style="background: var(--light); padding: 5px 10px; border-radius: 20px; font-size: 0.9rem; margin-right: 10px;">React</span>
-                            <span style="background: var(--light); padding: 5px 10px; border-radius: 20px; font-size: 0.9rem;">Node.js</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-img">
-                        <i class="fas fa-graduation-cap"></i>
-                    </div>
-                    <div class="project-content">
-                        <h3>منصة تعليمية</h3>
-                        <p>نظام تعلم إلكتروني مع فيديوهات تفاعلية واختبارات</p>
-                        <div style="margin-top: 20px;">
-                            <span style="background: var(--light); padding: 5px 10px; border-radius: 20px; font-size: 0.9rem; margin-right: 10px;">Vue.js</span>
-                            <span style="background: var(--light); padding: 5px 10px; border-radius: 20px; font-size: 0.9rem;">Laravel</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-img">
-                        <i class="fas fa-chart-line"></i>
-                    </div>
-                    <div class="project-content">
-                        <h3>لوحة تحكم إحصائية</h3>
-                        <p>نظام تحليلات مع رسوم بيانية وتقارير مفصلة</p>
-                        <div style="margin-top: 20px;">
-                            <span style="background: var(--light); padding: 5px 10px; border-radius: 20px; font-size: 0.9rem; margin-right: 10px;">JavaScript</span>
-                            <span style="background: var(--light); padding: 5px 10px; border-radius: 20px; font-size: 0.9rem;">Chart.js</span>
-                        </div>
-                    </div>
-                </div>
+        <!-- 6. الحذف حسب القيمة -->
+        <details>
+            <summary>deleteByValue(value) <span class="badge">O(n)</span></summary>
+            <div class="details-content">
+                <p><strong>الوظيفة:</strong> تبحث عن عقدة تحتوي على قيمة معينة وتحذفها.</p>
+                <p><strong>كيف تعمل:</strong> نستخدم مؤشرين، واحد للعقدة الحالية <code>temp</code> وواحد للعقدة السابقة <code>prev</code>. نمشي في القائمة حتى نجد القيمة. بمجرد إيجادها، نجعل العقدة السابقة <code>prev</code> تشير إلى العقدة التي تلي <code>temp</code> (نتخطى العقدة temp)، ثم نحذف <code>temp</code>.</p>
+                <p><strong>التعقيد الزمني:</strong> <code>O(n)</code>، لأن البحث في القائمة المترابطة يتطلب المرور عليها من البداية.</p>
             </div>
-        </div>
-    </section>
+        </details>
 
-    <!-- التواصل -->
-    <section id="contact" style="background: #f8f9fa;">
-        <div class="container">
-            <h2 class="section-title">تواصل معي</h2>
-            <div class="contact-grid">
-                <div class="contact-card">
-                    <i class="fas fa-envelope contact-icon"></i>
-                    <h3>البريد الإلكتروني</h3>
-                    <p>salem@example.com</p>
-                    <a href="mailto:salem@example.com" style="color: var(--secondary); text-decoration: none;">إرسال رسالة</a>
-                </div>
-
-                <div class="contact-card">
-                    <i class="fas fa-phone contact-icon"></i>
-                    <h3>الهاتف</h3>
-                    <p>783236760</p>
-                    <a href="tel:+967123456789" style="color: var(--secondary); text-decoration: none;">اتصال</a>
-                </div>
-
-                <div class="contact-card">
-                    <i class="fas fa-map-marker-alt contact-icon"></i>
-                    <h3>الموقع</h3>
-                    <p>اليمن</p>
-                    <p style="color: #666; font-size: 0.9rem;">متاح للعمل عن بعد</p>
-                </div>
+        <!-- 7. البحث -->
+        <details>
+            <summary>search(value) <span class="badge">O(n)</span></summary>
+            <div class="details-content">
+                <p><strong>الوظيفة:</strong> تبحث عن قيمة معينة وتطبع موقعها (الفهرس) في القائمة.</p>
+                <p><strong>كيف تعمل:</strong> نستخدم حلقة تكرارية للانتقال من عقدة لأخرى. في كل خطوة نقارن قيمة العقدة بالقيمة المطلوبة. إذا وجدناها نطبع رسالة نجاح ونتوقف، وإذا وصلنا للنهاية (<code>nullptr</code>) ولم نجدها نطبع رسالة فشل.</p>
+                <p><strong>التعقيد الزمني:</strong> <code>O(n)</code> في أسوأ الحالات (إذا كانت القيمة في آخر القائمة أو غير موجودة).</p>
             </div>
+        </details>
 
-            <!-- نموذج التواصل -->
-            <div style="max-width: 600px; margin: 50px auto 0; background: white; padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
-                <h3 style="text-align: center; margin-bottom: 30px; color: var(--primary);">أرسل لي رسالة</h3>
-                <form id="contactForm">
-                    <div style="margin-bottom: 20px;">
-                        <input type="text" placeholder="اسمك" required style="width: 100%; padding: 12px 15px; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem;">
-                    </div>
-                    <div style="margin-bottom: 20px;">
-                        <input type="email" placeholder="بريدك الإلكتروني" required style="width: 100%; padding: 12px 15px; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem;">
-                    </div>
-                    <div style="margin-bottom: 20px;">
-                        <textarea placeholder="رسالتك" rows="5" required style="width: 100%; padding: 12px 15px; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; resize: vertical;"></textarea>
-                    </div>
-                    <button type="submit" style="background: var(--secondary); color: white; border: none; padding: 12px 40px; border-radius: 50px; font-size: 1rem; cursor: pointer; display: block; margin: 0 auto; transition: all 0.3s;">
-                        <i class="fas fa-paper-plane" style="margin-right: 10px;"></i> إرسال الرسالة
-                    </button>
-                </form>
+        <!-- 8. الطباعة -->
+        <details>
+            <summary>display() <span class="badge">O(n)</span></summary>
+            <div class="details-content">
+                <p><strong>الوظيفة:</strong> تطبع جميع عناصر القائمة بالترتيب.</p>
+                <p><strong>كيف تعمل:</strong> نبدأ من الرأس <code>head</code>، ونمر عبر المؤشرات <code>next</code>، ونطبع قيمة <code>data</code> لكل عقدة، حتى نصل إلى <code>nullptr</code>.</p>
+                <p><strong>التعقيد الزمني:</strong> <code>O(n)</code>، لأننا نمر على جميع العقد مرة واحدة لطباعتها.</p>
             </div>
-        </div>
-    </section>
+        </details>
 
-    <!-- الفوتر -->
-    <footer>
-        <div class="container">
-            <h2 style="font-size: 2rem; margin-bottom: 20px;">سالم الحالمي</h2>
-            <p>مطور ويب ومصمم واجهات مستخدم</p>
-
-            <div class="social-links">
-                <a href="#" class="social-icon">
-                    <i class="fab fa-twitter"></i>
-                </a>
-                <a href="#" class="social-icon">
-                    <i class="fab fa-linkedin-in"></i>
-                </a>
-                <a href="#" class="social-icon">
-                    <i class="fab fa-github"></i>
-                </a>
-                <a href="#" class="social-icon">
-                    <i class="fab fa-codepen"></i>
-                </a>
+        <!-- 9. عد العناصر -->
+        <details>
+            <summary>countNodes() <span class="badge">O(n)</span></summary>
+            <div class="details-content">
+                <p><strong>الوظيفة:</strong> تحسب عدد العقد (العناصر) الموجودة في القائمة.</p>
+                <p><strong>كيف تعمل:</strong> نستخدم متغيراً كعداد (<code>count = 0</code>)، ونمر عبر القائمة بالكامل، وفي كل عقدة نزيد العداد بمقدار 1.</p>
+                <p><strong>التعقيد الزمني:</strong> <code>O(n)</code>، لأن العد يتطلب المرور على كل العناصر.</p>
             </div>
+        </details>
 
-            <p style="margin-top: 30px; opacity: 0.8;">© 2024 جميع الحقوق محفوظة | تم التصميم والتطوير بواسطة سالم الحالمي</p>
-        </div>
-    </footer>
+    </div>
 
-    <script>
-        // تنعيم الانتقال عند الضغط على الروابط
-        document.querySelectorAll('nav a').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                const targetId = this.getAttribute('href');
-                const targetElement = document.querySelector(targetId);
-
-                window.scrollTo({
-                    top: targetElement.offsetTop - 80,
-                    behavior: 'smooth'
-                });
-            });
-        });
-
-        // نموذج التواصل
-        document.getElementById('contactForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            alert('شكراً على رسالتك! سأتواصل معك قريباً.');
-            this.reset();
-        });
-
-        // تأثير التمرير للكروت
-        const observerOptions = {
-            threshold: 0.1
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, observerOptions);
-
-        // تطبيق التأثير على الكروت
-        document.querySelectorAll('.skill-card, .project-card, .contact-card').forEach(card => {
-            card.style.opacity = '0';
-            card.style.transform = 'translateY(20px)';
-            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-            observer.observe(card);
-        });
-    </script>
+    <!-- استدعاء سكريبت Prism.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js"></script>
 </body>
-
 </html>
