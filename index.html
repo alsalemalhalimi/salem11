@@ -5,39 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>هياكل البيانات - القوائم المترابطة | أ/ سالم الحالمي</title>
     
-    <!-- استدعاء خط Cairo -->
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
-    
-    <!-- مكتبة Prism.js (تلوين الكود) -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
     
     <style>
         :root {
-            --primary-color: #4f46e5; /* لون أساسي (بنفسجي/أزرق) */
-            --primary-hover: #4338ca;
-            --bg-color: #f8fafc;
-            --card-bg: #ffffff;
-            --text-main: #1e293b;
-            --text-muted: #64748b;
-            --border-color: #e2e8f0;
-            --code-bg: #1e1e1e;
+            --primary: #4f46e5;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
             font-family: 'Cairo', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            line-height: 1.7;
-            -webkit-font-smoothing: antialiased;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
         }
 
-        /* --- الترويسة (Header) --- */
+        /* الترويسة */
         header {
             background: linear-gradient(135deg, #1e1b4b 0%, #4f46e5 100%);
             color: white;
@@ -46,262 +36,80 @@
             border-bottom-left-radius: 40px;
             border-bottom-right-radius: 40px;
             box-shadow: 0 10px 30px rgba(79, 70, 229, 0.2);
-            position: relative;
-            overflow: hidden;
+        }
+        header h1 { font-size: 2.5rem; font-weight: 800; margin-bottom: 15px; }
+        .course-info { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 20px; }
+        .badge-info {
+            background: rgba(255, 255, 255, 0.15); padding: 8px 20px; border-radius: 50px;
+            font-weight: 600; border: 1px solid rgba(255, 255, 255, 0.2);
         }
 
-        header::after {
-            content: '';
-            position: absolute;
-            bottom: -50px;
-            left: -50px;
-            width: 200px;
-            height: 200px;
-            background: rgba(255,255,255,0.05);
-            border-radius: 50%;
-        }
+        /* الحاوية */
+        .container { max-width: 1100px; margin: -30px auto 50px; padding: 0 20px; }
 
-        header h1 {
-            font-size: 2.5rem;
-            font-weight: 800;
-            margin-bottom: 15px;
-            letter-spacing: -0.5px;
+        /* قسم الكود الرئيسي */
+        .main-code {
+            background: var(--card); border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            overflow: hidden; margin-bottom: 50px; border: 1px solid var(--border);
         }
-
-        .course-info {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
-            margin-top: 20px;
+        .section-title {
+            background: #f1f5f9; padding: 20px; font-size: 1.2rem; font-weight: 700;
+            border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px;
         }
-
-        .info-badge {
-            background: rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(10px);
-            padding: 8px 20px;
-            border-radius: 50px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        /* --- الحاوية الرئيسية --- */
-        .container {
-            max-width: 1100px;
-            margin: -30px auto 50px;
-            padding: 0 20px;
-            position: relative;
-            z-index: 10;
-        }
-
-        /* --- قسم الكود الكامل --- */
-        .main-code-section {
-            background: var(--card-bg);
-            border-radius: 20px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
-            overflow: hidden;
-            margin-bottom: 50px;
-            border: 1px solid var(--border-color);
-        }
-
-        .section-header {
-            background: #f1f5f9;
-            padding: 20px 25px;
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: var(--text-main);
-            border-bottom: 1px solid var(--border-color);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        /* تخصيص شكل المحرر */
-        .code-editor {
-            background: var(--code-bg);
-            direction: ltr; /* الكود من اليسار لليمين */
-            position: relative;
-        }
-
-        .editor-header {
-            background: #2d2d2d;
-            padding: 10px 15px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .dot { width: 12px; height: 12px; border-radius: 50%; }
-        .dot-red { background: #ff5f56; }
-        .dot-yellow { background: #ffbd2e; }
-        .dot-green { background: #27c93f; }
         
-        .file-name {
-            color: #a0a0a0;
-            font-size: 0.9rem;
-            font-family: monospace;
-            margin-left: 10px;
-        }
+        /* محرر الكود */
+        .editor { background: #1e1e1e; direction: ltr; }
+        .editor-top { background: #2d2d2d; padding: 10px 15px; display: flex; align-items: center; gap: 8px; }
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        .red { background: #ff5f56; } .yellow { background: #ffbd2e; } .green { background: #27c93f; }
+        .file-name { color: #a0a0a0; font-family: monospace; margin-left: 10px; font-size: 14px; }
 
         pre[class*="language-"] {
-            margin: 0 !important;
-            padding: 25px !important;
-            max-height: 600px;
-            overflow-y: auto;
-            font-family: 'Consolas', 'Courier New', monospace !important;
-            font-size: 15px !important;
-            border-radius: 0 0 20px 20px;
+            margin: 0 !important; padding: 20px !important; max-height: 500px; overflow-y: auto;
+            font-family: 'Consolas', monospace !important; font-size: 15px !important;
         }
 
-        /* --- قسم شرح الدوال --- */
-        .functions-title {
-            text-align: center;
-            font-size: 2rem;
-            color: var(--text-main);
-            margin-bottom: 10px;
-            font-weight: 800;
-        }
-        
-        .functions-subtitle {
-            text-align: center;
-            color: var(--text-muted);
-            margin-bottom: 40px;
-        }
+        /* قسم الشرح */
+        .functions-title { text-align: center; font-size: 2rem; margin-bottom: 10px; }
+        .functions-sub { text-align: center; color: var(--muted); margin-bottom: 40px; }
 
-        /* تصميم البطاقة التفاعلية */
-        .function-card {
-            background: var(--card-bg);
-            border-radius: 16px;
-            margin-bottom: 25px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
-            border: 1px solid var(--border-color);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            overflow: hidden;
+        /* البطاقات */
+        .card {
+            background: var(--card); border-radius: 16px; margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04); border: 1px solid var(--border);
+            transition: all 0.3s ease; overflow: hidden;
         }
+        .card:hover { box-shadow: 0 10px 25px rgba(0,0,0,0.08); transform: translateY(-2px); }
 
-        .function-card:hover {
-            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-            border-color: #cbd5e1;
-            transform: translateY(-2px);
+        .card-header {
+            padding: 20px; cursor: pointer; display: flex; justify-content: space-between;
+            align-items: center; background: var(--card); user-select: none;
         }
+        .card-header:hover { background: #f8fafc; }
+        .card-title { display: flex; align-items: center; gap: 15px; font-size: 1.2rem; font-weight: 700; direction: ltr; }
 
-        .function-header {
-            padding: 20px 25px;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: var(--card-bg);
-            user-select: none;
-            transition: background 0.2s;
-        }
+        .badge { font-family: monospace; padding: 4px 12px; border-radius: 50px; font-size: 0.85rem; }
+        .badge-o1 { background: #d1fae5; color: #065f46; }
+        .badge-on { background: #fef3c7; color: #92400e; }
 
-        .function-header:hover {
-            background: #f8fafc;
-        }
+        .icon { font-size: 1.2rem; color: var(--primary); transition: transform 0.4s; }
+        .card.active .icon { transform: rotate(180deg); }
 
-        .function-title {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: var(--text-main);
-            direction: ltr;
-        }
+        .card-content { max-height: 0; overflow: hidden; transition: max-height 0.5s ease-in-out; background: #fafbfc; }
+        .card.active .card-content { max-height: 2000px; }
 
-        /* شارة تعقيد الوقت */
-        .badge {
-            font-family: 'Consolas', monospace;
-            padding: 4px 12px;
-            border-radius: 50px;
-            font-size: 0.9rem;
-            font-weight: 700;
-            direction: ltr;
-            display: inline-block;
-        }
-        
-        .badge-o1 { background: #d1fae5; color: #065f46; border: 1px solid #34d399; }
-        .badge-on { background: #fef3c7; color: #92400e; border: 1px solid #fbbf24; }
+        .content-inner { padding: 25px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 20px; }
+        .explanation { background: white; padding: 20px; border-radius: 12px; border-right: 4px solid var(--primary); }
+        .explanation p { margin-bottom: 8px; }
+        .explanation strong { color: var(--primary); }
 
-        .icon-toggle {
-            font-size: 1.2rem;
-            color: var(--primary-color);
-            transition: transform 0.4s ease;
-            background: #eef2ff;
-            width: 35px;
-            height: 35px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-        }
+        .code-single { border-radius: 12px; overflow: hidden; direction: ltr; }
+        .code-single pre { margin: 0 !important; padding: 15px !important; font-size: 14px !important; }
 
-        /* محتوى البطاقة (يُفتح ويُغلق بالجافاسكربت) */
-        .function-content {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.5s ease-in-out;
-            background: #fafbfc;
-        }
-
-        .function-card.active .function-content {
-            max-height: 2500px;
-        }
-
-        .function-card.active .icon-toggle {
-            transform: rotate(180deg);
-            background: var(--primary-color);
-            color: white;
-        }
-
-        .content-body {
-            padding: 25px;
-            border-top: 1px solid var(--border-color);
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .explanation {
-            background: white;
-            padding: 20px;
-            border-radius: 12px;
-            border-right: 4px solid var(--primary-color);
-            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
-        }
-
-        .explanation p { margin-bottom: 10px; }
-        .explanation p:last-child { margin-bottom: 0; }
-        
-        .explanation strong { color: var(--primary-color); }
-
-        /* كود الدالة الفردية */
-        .single-code-wrapper {
-            border-radius: 12px;
-            overflow: hidden;
-            direction: ltr;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-        }
-
-        .single-code-wrapper pre {
-            margin: 0 !important;
-            padding: 20px !important;
-            font-size: 14px !important;
-            max-height: 400px;
-        }
-
-        /* استجابة الشاشات الصغيرة */
         @media (max-width: 768px) {
             header h1 { font-size: 1.8rem; }
-            .course-info { flex-direction: column; gap: 10px; }
-            .info-badge { justify-content: center; }
-            .function-title { font-size: 1.1rem; flex-direction: column; align-items: flex-start; gap: 5px; }
-            .content-body { padding: 15px; }
+            .card-title { font-size: 1rem; flex-direction: column; align-items: flex-start; gap: 5px; }
+            .content-inner { padding: 15px; }
         }
     </style>
 </head>
@@ -310,34 +118,24 @@
     <header>
         <h1>هياكل البيانات: القوائم المترابطة</h1>
         <div class="course-info">
-            <div class="info-badge">
-                <span>👨‍🏫</span> مدرس المقرر: أ. سالم الحالمي
-            </div>
-            <div class="info-badge">
-                <span>💻</span> لغة C++
-            </div>
+            <div class="badge-info">👨‍🏫 مدرس المقرر: أ. سالم الحالمي</div>
+            <div class="badge-info">💻 لغة C++</div>
         </div>
     </header>
 
     <div class="container">
         
-        <!-- الكود البرمجي الكامل -->
-        <div class="main-code-section">
-            <div class="section-header">
-                <span>📄</span> الكود البرمجي الكامل
-            </div>
-            <div class="code-editor">
-                <div class="editor-header">
-                    <div class="dot dot-red"></div>
-                    <div class="dot dot-yellow"></div>
-                    <div class="dot dot-green"></div>
+        <!-- الكود الشامل -->
+        <div class="main-code">
+            <div class="section-title"><span>📄</span> الكود البرمجي الشامل</div>
+            <div class="editor">
+                <div class="editor-top">
+                    <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
                     <span class="file-name">main.cpp</span>
                 </div>
-                <!-- الكود هنا -->
                 <pre><code class="language-cpp">#include &lt;iostream&gt;
 using namespace std;
 
-// تعريف العقدة
 struct Node {
     int data;
     Node* next;
@@ -349,157 +147,339 @@ private:
 public:
     LinkedList() { head = nullptr; }
 
+    // 1. إضافة في البداية
     void insertAtBeginning(int value) {
         Node* newNode = new Node;
         newNode->data = value;
-        newNode->next = head; 
-        head = newNode;       
+        newNode->next = head;
+        head = newNode;
     }
 
+    // 2. إضافة في النهاية
     void insertAtEnd(int value) {
         Node* newNode = new Node;
         newNode->data = value;
         newNode->next = nullptr;
-        if (head == nullptr) { 
-            head = newNode;
-        } else {
-            Node* temp = head;
-            while (temp->next != nullptr) { 
-                temp = temp->next;
-            }
-            temp->next = newNode;
-        }
+        if (head == nullptr) { head = newNode; return; }
+        Node* temp = head;
+        while (temp->next != nullptr) { temp = temp->next; }
+        temp->next = newNode;
     }
 
+    // 3. إضافة في موقع محدد
+    void insertAtPosition(int value, int pos) {
+        if (pos == 1) { insertAtBeginning(value); return; }
+        Node* newNode = new Node;
+        newNode->data = value;
+        Node* temp = head;
+        for (int i = 1; i < pos - 1 && temp != nullptr; i++) {
+            temp = temp->next;
+        }
+        if (temp == nullptr) return; // موقع غير صحيح
+        newNode->next = temp->next;
+        temp->next = newNode;
+    }
+
+    // 4. حذف من البداية
+    void deleteFromBeginning() {
+        if (head == nullptr) return;
+        Node* temp = head;
+        head = head->next;
+        delete temp;
+    }
+
+    // 5. حذف من النهاية
+    void deleteFromEnd() {
+        if (head == nullptr) return;
+        if (head->next == nullptr) { delete head; head = nullptr; return; }
+        Node* temp = head;
+        while (temp->next->next != nullptr) { temp = temp->next; }
+        delete temp->next;
+        temp->next = nullptr;
+    }
+
+    // 6. حذف حسب القيمة
+    void deleteByValue(int value) {
+        if (head == nullptr) return;
+        if (head->data == value) { deleteFromBeginning(); return; }
+        Node* temp = head;
+        Node* prev = nullptr;
+        while (temp != nullptr && temp->data != value) {
+            prev = temp;
+            temp = temp->next;
+        }
+        if (temp == nullptr) return; // لم يجد القيمة
+        prev->next = temp->next;
+        delete temp;
+    }
+
+    // 7. البحث عن قيمة
+    void search(int value) {
+        Node* temp = head;
+        int pos = 1;
+        while (temp != nullptr) {
+            if (temp->data == value) {
+                cout &lt;&lt; "Found at position: " &lt;&lt; pos &lt;&lt; endl;
+                return;
+            }
+            temp = temp->next;
+            pos++;
+        }
+        cout &lt;&lt; "Not found" &lt;&lt; endl;
+    }
+
+    // 8. طباعة القائمة
     void display() {
         Node* temp = head;
         while (temp != nullptr) {
             cout &lt;&lt; temp->data &lt;&lt; " -> ";
             temp = temp->next;
         }
-        cout &lt;&lt; "NULL\n";
+        cout &lt;&lt; "NULL" &lt;&lt; endl;
     }
-};
 
-int main() {
-    LinkedList list;
-    list.insertAtBeginning(10);
-    list.insertAtEnd(20);
-    list.display();
-    return 0;
-}</code></pre>
+    // 9. حساب عدد العناصر
+    void countNodes() {
+        int count = 0;
+        Node* temp = head;
+        while (temp != nullptr) {
+            count++;
+            temp = temp->next;
+        }
+        cout &lt;&lt; "Total elements: " &lt;&lt; count &lt;&lt; endl;
+    }
+};</code></pre>
             </div>
         </div>
 
-        <!-- قسم شرح الدوال -->
-        <h2 class="functions-title">📚 الشرح التفصيلي للدوال</h2>
-        <p class="functions-subtitle">اضغط على أي دالة لعرض الكود الخاص بها والشرح</p>
+        <!-- قسم الشرح الشامل -->
+        <h2 class="functions-title">📚 الشرح التفصيلي لجميع الدوال</h2>
+        <p class="functions-sub">اضغط على أي دالة لعرض الكود الخاص بها والشرح</p>
 
-        <!-- البطاقة الأولى -->
-        <div class="function-card">
-            <div class="function-header" onclick="toggleCard(this)">
-                <div class="function-title">
-                    <span class="badge badge-o1">O(1)</span>
-                    insertAtBeginning()
-                </div>
-                <div class="icon-toggle">▼</div>
+        <!-- 1 -->
+        <div class="card">
+            <div class="card-header" onclick="toggleCard(this)">
+                <div class="card-title"><span class="badge badge-o1">O(1)</span> insertAtBeginning()</div>
+                <div class="icon">▼</div>
             </div>
-            <div class="function-content">
-                <div class="content-body">
-                    <div class="explanation">
-                        <p><strong>الوظيفة:</strong> إضافة عقدة جديدة في مقدمة القائمة لتصبح هي الرأس الجديد.</p>
-                        <p><strong>كيف تعمل:</strong> نربط العقدة الجديدة بالرأس القديم، ثم نغير مؤشر الرأس ليشير للعقدة الجديدة.</p>
-                        <p><strong>التعقيد الزمني:</strong> O(1) لأننا لا نمر على القائمة.</p>
-                    </div>
-                    <div class="single-code-wrapper">
-                        <pre><code class="language-cpp">void insertAtBeginning(int value) {
+            <div class="card-content"><div class="content-inner">
+                <div class="explanation">
+                    <p><strong>الوظيفة:</strong> إضافة عقدة جديدة في مقدمة القائمة.</p>
+                    <p><strong>الشرح:</strong> نربط العقدة الجديدة بالرأس القديم، ثم نغير الرأس ليشير للعقدة الجديدة.</p>
+                </div>
+                <div class="code-single"><pre><code class="language-cpp">void insertAtBeginning(int value) {
     Node* newNode = new Node;
     newNode->data = value;
-    newNode->next = head; 
-    head = newNode;       
-}</code></pre>
-                    </div>
-                </div>
-            </div>
+    newNode->next = head;
+    head = newNode;
+}</code></pre></div>
+            </div></div>
         </div>
 
-        <!-- البطاقة الثانية -->
-        <div class="function-card">
-            <div class="function-header" onclick="toggleCard(this)">
-                <div class="function-title">
-                    <span class="badge badge-on">O(n)</span>
-                    insertAtEnd()
-                </div>
-                <div class="icon-toggle">▼</div>
+        <!-- 2 -->
+        <div class="card">
+            <div class="card-header" onclick="toggleCard(this)">
+                <div class="card-title"><span class="badge badge-on">O(n)</span> insertAtEnd()</div>
+                <div class="icon">▼</div>
             </div>
-            <div class="function-content">
-                <div class="content-body">
-                    <div class="explanation">
-                        <p><strong>الوظيفة:</strong> إضافة عقدة جديدة في نهاية القائمة.</p>
-                        <p><strong>كيف تعمل:</strong> نمر عبر القائمة حتى نصل لآخر عقدة، ثم نربطها بالعقدة الجديدة.</p>
-                        <p><strong>التعقيد الزمني:</strong> O(n) لأننا نمر على العناصر للوصول للنهاية.</p>
-                    </div>
-                    <div class="single-code-wrapper">
-                        <pre><code class="language-cpp">void insertAtEnd(int value) {
+            <div class="card-content"><div class="content-inner">
+                <div class="explanation">
+                    <p><strong>الوظيفة:</strong> إضافة عقدة في نهاية القائمة.</p>
+                    <p><strong>الشرح:</strong> نمر عبر القائمة حتى نصل لآخر عقدة، ثم نربطها بالعقدة الجديدة.</p>
+                </div>
+                <div class="code-single"><pre><code class="language-cpp">void insertAtEnd(int value) {
     Node* newNode = new Node;
     newNode->data = value;
     newNode->next = nullptr;
-    if (head == nullptr) { 
-        head = newNode;
-    } else {
-        Node* temp = head;
-        while (temp->next != nullptr) { 
-            temp = temp->next;
-        }
-        temp->next = newNode;
-    }
-}</code></pre>
-                    </div>
-                </div>
-            </div>
+    if (head == nullptr) { head = newNode; return; }
+    Node* temp = head;
+    while (temp->next != nullptr) { temp = temp->next; }
+    temp->next = newNode;
+}</code></pre></div>
+            </div></div>
         </div>
 
-        <!-- البطاقة الثالثة -->
-        <div class="function-card">
-            <div class="function-header" onclick="toggleCard(this)">
-                <div class="function-title">
-                    <span class="badge badge-on">O(n)</span>
-                    display()
-                </div>
-                <div class="icon-toggle">▼</div>
+        <!-- 3 -->
+        <div class="card">
+            <div class="card-header" onclick="toggleCard(this)">
+                <div class="card-title"><span class="badge badge-on">O(n)</span> insertAtPosition()</div>
+                <div class="icon">▼</div>
             </div>
-            <div class="function-content">
-                <div class="content-body">
-                    <div class="explanation">
-                        <p><strong>الوظيفة:</strong> طباعة جميع العناصر في القائمة.</p>
-                        <p><strong>كيف تعمل:</strong> نبدأ من الرأس ونمر عبر المؤشرات ونطبع قيمة كل عقدة حتى نصل للنهاية.</p>
-                        <p><strong>التعقيد الزمني:</strong> O(n) لأننا نمر على جميع العناصر.</p>
-                    </div>
-                    <div class="single-code-wrapper">
-                        <pre><code class="language-cpp">void display() {
+            <div class="card-content"><div class="content-inner">
+                <div class="explanation">
+                    <p><strong>الوظيفة:</strong> إضافة عقدة في موقع (فهرس) محدد.</p>
+                    <p><strong>الشرح:</strong> نمر للعقدة السابقة للموقع، ثم نربط الجديدة بالتي تليها، والسابقة بالجديدة.</p>
+                </div>
+                <div class="code-single"><pre><code class="language-cpp">void insertAtPosition(int value, int pos) {
+    if (pos == 1) { insertAtBeginning(value); return; }
+    Node* newNode = new Node;
+    newNode->data = value;
     Node* temp = head;
-    while (temp != nullptr) {
-        cout &lt;&lt; temp->data &lt;&lt; " -> ";
+    for (int i = 1; i < pos - 1 && temp != nullptr; i++) {
         temp = temp->next;
     }
-    cout &lt;&lt; "NULL\n";
-}</code></pre>
-                    </div>
-                </div>
+    if (temp == nullptr) return;
+    newNode->next = temp->next;
+    temp->next = newNode;
+}</code></pre></div>
+            </div></div>
+        </div>
+
+        <!-- 4 -->
+        <div class="card">
+            <div class="card-header" onclick="toggleCard(this)">
+                <div class="card-title"><span class="badge badge-o1">O(1)</span> deleteFromBeginning()</div>
+                <div class="icon">▼</div>
             </div>
+            <div class="card-content"><div class="content-inner">
+                <div class="explanation">
+                    <p><strong>الوظيفة:</strong> حذف أول عقدة في القائمة.</p>
+                    <p><strong>الشرح:</strong> نحرك الرأس للعقدة التالية، ثم نحذف العقدة القديمة.</p>
+                </div>
+                <div class="code-single"><pre><code class="language-cpp">void deleteFromBeginning() {
+    if (head == nullptr) return;
+    Node* temp = head;
+    head = head->next;
+    delete temp;
+}</code></pre></div>
+            </div></div>
+        </div>
+
+        <!-- 5 -->
+        <div class="card">
+            <div class="card-header" onclick="toggleCard(this)">
+                <div class="card-title"><span class="badge badge-on">O(n)</span> deleteFromEnd()</div>
+                <div class="icon">▼</div>
+            </div>
+            <div class="card-content"><div class="content-inner">
+                <div class="explanation">
+                    <p><strong>الوظيفة:</strong> حذف آخر عقدة.</p>
+                    <p><strong>الشرح:</strong> نمر حتى العقدة قبل الأخيرة، ثم نحذف التي تليها ونجعلها تشير إلى nullptr.</p>
+                </div>
+                <div class="code-single"><pre><code class="language-cpp">void deleteFromEnd() {
+    if (head == nullptr) return;
+    if (head->next == nullptr) { delete head; head = nullptr; return; }
+    Node* temp = head;
+    while (temp->next->next != nullptr) { temp = temp->next; }
+    delete temp->next;
+    temp->next = nullptr;
+}</code></pre></div>
+            </div></div>
+        </div>
+
+        <!-- 6 -->
+        <div class="card">
+            <div class="card-header" onclick="toggleCard(this)">
+                <div class="card-title"><span class="badge badge-on">O(n)</span> deleteByValue()</div>
+                <div class="icon">▼</div>
+            </div>
+            <div class="card-content"><div class="content-inner">
+                <div class="explanation">
+                    <p><strong>الوظيفة:</strong> حذف عقدة بقيمة معينة.</p>
+                    <p><strong>الشرح:</strong> نبحث عن القيمة، وعند إيجادها نجعل العقدة السابقة تتخطاها.</p>
+                </div>
+                <div class="code-single"><pre><code class="language-cpp">void deleteByValue(int value) {
+    if (head == nullptr) return;
+    if (head->data == value) { deleteFromBeginning(); return; }
+    Node* temp = head;
+    Node* prev = nullptr;
+    while (temp != nullptr && temp->data != value) {
+        prev = temp;
+        temp = temp->next;
+    }
+    if (temp == nullptr) return;
+    prev->next = temp->next;
+    delete temp;
+}</code></pre></div>
+            </div></div>
+        </div>
+
+        <!-- 7 -->
+        <div class="card">
+            <div class="card-header" onclick="toggleCard(this)">
+                <div class="card-title"><span class="badge badge-on">O(n)</span> search()</div>
+                <div class="icon">▼</div>
+            </div>
+            <div class="card-content"><div class="content-inner">
+                <div class="explanation">
+                    <p><strong>الوظيفة:</strong> البحث عن قيمة.</p>
+                    <p><strong>الشرح:</strong> نمر على كل عقدة ونقارن القيمة حتى نجدها.</p>
+                </div>
+                <div class="code-single"><pre><code class="language-cpp">void search(int value) {
+    Node* temp = head;
+    int pos = 1;
+    while (temp != nullptr) {
+        if (temp->data == value) {
+            cout << "Found at position: " << pos << endl;
+            return;
+        }
+        temp = temp->next;
+        pos++;
+    }
+    cout << "Not found" << endl;
+}</code></pre></div>
+            </div></div>
+        </div>
+
+        <!-- 8 -->
+        <div class="card">
+            <div class="card-header" onclick="toggleCard(this)">
+                <div class="card-title"><span class="badge badge-on">O(n)</span> display()</div>
+                <div class="icon">▼</div>
+            </div>
+            <div class="card-content"><div class="content-inner">
+                <div class="explanation">
+                    <p><strong>الوظيفة:</strong> طباعة جميع العناصر.</p>
+                    <p><strong>الشرح:</strong> نبدأ من الرأس ونمر على كل عقدة لنطبع قيمتها.</p>
+                </div>
+                <div class="code-single"><pre><code class="language-cpp">void display() {
+    Node* temp = head;
+    while (temp != nullptr) {
+        cout << temp->data << " -> ";
+        temp = temp->next;
+    }
+    cout << "NULL" << endl;
+}</code></pre></div>
+            </div></div>
+        </div>
+
+        <!-- 9 -->
+        <div class="card">
+            <div class="card-header" onclick="toggleCard(this)">
+                <div class="card-title"><span class="badge badge-on">O(n)</span> countNodes()</div>
+                <div class="icon">▼</div>
+            </div>
+            <div class="card-content"><div class="content-inner">
+                <div class="explanation">
+                    <p><strong>الوظيفة:</strong> حساب عدد العناصر.</p>
+                    <p><strong>الشرح:</strong> نمر على القائمة ونزيد عداداً بمقدار 1 في كل عقدة.</p>
+                </div>
+                <div class="code-single"><pre><code class="language-cpp">void countNodes() {
+    int count = 0;
+    Node* temp = head;
+    while (temp != nullptr) {
+        count++;
+        temp = temp->next;
+    }
+    cout << "Total elements: " << count << endl;
+}</code></pre></div>
+            </div></div>
         </div>
 
     </div>
 
-    <!-- الجافاسكربت للتحكم في البطاقات -->
     <script>
-        function toggleCard(element) {
-            const card = element.parentElement;
+        function toggleCard(header) {
+            const card = header.parentElement;
+            // إغلاق البطاقات الأخرى
+            document.querySelectorAll('.card').forEach(c => {
+                if (c !== card) c.classList.remove('active');
+            });
+            // فتح/إغلاق البطاقة الحالية
             card.classList.toggle('active');
         }
     </script>
 
-    <!-- استدعاء مكتبات Prism.js -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js"></script>
 </body>
