@@ -3,9 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>المحاكي الشامل - القوائم المترابطة | أ/ سالم الحالمي</title>
+    <title>المرجع الشامل - القوائم المترابطة | أ/ سالم الحالمي</title>
     
+    <!-- استدعاء خط Cairo -->
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- مكتبة Prism.js لتلوين الكود -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
     
     <style>
@@ -22,14 +24,16 @@
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Cairo', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+        body { font-family: 'Cairo', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; scroll-behavior: smooth; }
         
-        /* شريط التنقل */
+        /* =========================================
+           شريط التنقل العلوي (Navbar)
+        ========================================= */
         nav {
             background-color: #1e1b4b; padding: 15px 20px; position: sticky; top: 0; z-index: 1000;
             box-shadow: 0 4px 10px rgba(0,0,0,0.1);
         }
-        .nav-container { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .nav-container { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
         .nav-brand { color: white; font-size: 1.2rem; font-weight: 800; display: flex; flex-direction: column; }
         .nav-brand span { font-size: 0.85rem; color: #a5b4fc; font-weight: 400; }
 
@@ -40,6 +44,9 @@
         }
         .nav-links a:hover, .nav-links a.active { background-color: var(--primary); color: white; }
 
+        /* =========================================
+           الأقسام الرئيسية
+        ========================================= */
         .section-container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
         .section-block {
             background: var(--card); border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.05);
@@ -48,7 +55,9 @@
         .section-title { text-align: center; font-size: 2rem; color: var(--primary); margin-bottom: 10px; }
         .section-subtitle { text-align: center; color: var(--muted); margin-bottom: 30px; }
 
-        /* أزرار التحكم */
+        /* =========================================
+           1. المحاكي التراكمي (Interactive Simulator)
+        ========================================= */
         .controls-group { display: flex; flex-direction: column; gap: 15px; margin-bottom: 20px; }
         .control-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
         
@@ -64,7 +73,6 @@
         .btn-other { background: #f1f5f9; color: var(--text); }
         .btn-other:hover:not(:disabled) { background: #e2e8f0; }
 
-        /* لوحة الخطوات */
         .step-controls {
             display: none; background: #f8fafc; padding: 15px; border-radius: 12px;
             margin-bottom: 20px; border: 2px solid var(--primary); justify-content: space-between; align-items: center;
@@ -76,13 +84,11 @@
         .btn-cancel { background: var(--muted); color: white; }
         .btn-cancel:hover { background: #475569; }
 
-        /* شرح الخطوة */
         .step-explanation {
             background: #fffbeb; border-right: 4px solid var(--warning); padding: 15px;
             border-radius: 8px; font-weight: 600; color: #92400e; display: none; margin-bottom: 20px;
         }
 
-        /* الرسم البياني */
         .canvas-area {
             background: #f8fafc; border: 2px dashed var(--border); border-radius: 12px;
             padding: 40px 20px; min-height: 200px; display: flex; align-items: center;
@@ -90,22 +96,22 @@
         }
 
         .node-wrapper { display: flex; flex-direction: column; align-items: center; position: relative; transition: all 0.4s; }
-        
         .node {
             display: flex; background: white; border: 3px solid var(--primary);
             border-radius: 8px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-            transition: all 0.4s; z-index: 2;
+            transition: all 0.4s; z-index: 2; position: relative;
         }
-        .node.deleting { border-color: var(--danger); opacity: 0.5; transform: scale(0.9); }
+        .node.deleting { border-color: var(--danger); opacity: 0.3; transform: scale(0.8) translateY(20px); }
         .node.found { border-color: var(--success); box-shadow: 0 0 15px var(--success); }
-        
+        .node.new-node { animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        @keyframes popIn { 0% { transform: scale(0); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
         .node-data {
             padding: 15px 25px; font-weight: 800; font-size: 1.3rem;
             color: var(--primary); border-right: 2px solid var(--primary); background: #f8fafc;
         }
         .node-next { padding: 15px; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 0.9rem; }
         
-        /* المؤشرات */
         .ptr-label {
             position: absolute; top: -35px; padding: 2px 8px; border-radius: 4px;
             font-size: 0.75rem; font-weight: bold; color: white; z-index: 10;
@@ -129,10 +135,10 @@
             font-weight: bold; color: #64748b; border: 2px dashed #94a3b8;
         }
 
-        /* الكود */
+        /* محرر الكود */
         .editor {
             background: #1e1e1e; border-radius: 12px; overflow: hidden; direction: ltr;
-            border: 1px solid #333;
+            border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
         }
         .editor-top { background: #2d2d2d; padding: 12px 15px; display: flex; align-items: center; gap: 8px; }
         .dot { width: 12px; height: 12px; border-radius: 50%; }
@@ -140,21 +146,23 @@
         .file-name { color: #a0a0a0; font-family: monospace; margin-left: 10px; font-size: 14px; }
 
         pre[class*="language-"] {
-            margin: 0 !important; padding: 20px !important; max-height: 350px; overflow-y: auto;
+            margin: 0 !important; padding: 20px !important; max-height: 400px; overflow-y: auto;
             font-family: 'Consolas', monospace !important; font-size: 15px !important;
         }
-
         .line-highlight {
             background: rgba(79, 70, 229, 0.4) !important;
             display: block; border-left: 4px solid var(--primary);
             margin: 0 -20px; padding: 0 20px; font-weight: bold;
         }
 
-        /* الأكورديون */
+        /* =========================================
+           3. أكورديون شرح الدوال
+        ========================================= */
         .card {
             background: var(--card); border-radius: 12px; margin-bottom: 15px;
             border: 1px solid var(--border); transition: all 0.3s; overflow: hidden;
         }
+        .card:hover { box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
         .card-header {
             padding: 18px 20px; cursor: pointer; display: flex; justify-content: space-between;
             align-items: center; background: var(--card); user-select: none;
@@ -181,19 +189,21 @@
             .step-controls { flex-direction: column; gap: 15px; }
             .control-row { flex-direction: column; }
             .btn { width: 100%; }
+            .section-title { font-size: 1.6rem; }
         }
     </style>
 </head>
 <body>
 
+    <!-- شريط التنقل -->
     <nav>
         <div class="nav-container">
             <div class="nav-brand">
-                محاكي القوائم المترابطة (Linked List)
+                المرجع الشامل: القوائم المترابطة
                 <span>مدرس المقرر: أ. سالم الحالمي</span>
             </div>
             <div class="nav-links">
-                <a href="#simulator" class="active">🕹️ المحاكي الشامل</a>
+                <a href="#simulator" class="active">🕹️ المحاكي التراكمي</a>
                 <a href="#full-code">💻 الكود الكامل</a>
                 <a href="#functions">📚 شرح الدوال</a>
             </div>
@@ -201,14 +211,13 @@
     </nav>
 
     <!-- ==============================================
-         القسم الأول: المحاكي الشامل
+         القسم الأول: المحاكي التراكمي
     =============================================== -->
     <div class="section-container" id="simulator">
         <div class="section-block">
-            <h2 class="section-title">🕹️ المحاكي الذكي (خطوة بخطوة)</h2>
-            <p class="section-subtitle">اختر أي عملية، وسيقوم المحاكي بتوضيح كل خطوة والكود المقابل لها.</p>
+            <h2 class="section-title">🕹️ المحاكي التراكمي (Live Mode)</h2>
+            <p class="section-subtitle">جرب إضافة عدة عناصر ثم إجراء عمليات أخرى. الرسم البياني سيظل يعكس الحالة الفعلية للقائمة.</p>
 
-            <!-- أزرار العمليات -->
             <div class="controls-group" id="main-controls">
                 <div class="control-row">
                     <button class="btn btn-add" onclick="startOp('insertBegin')">➕ إضافة في البداية</button>
@@ -222,24 +231,20 @@
                 </div>
                 <div class="control-row">
                     <button class="btn btn-other" onclick="startOp('search')">🔍 بحث عن قيمة</button>
-                    <button class="btn btn-other" onclick="startOp('display')">📄 طباعة القائمة</button>
-                    <button class="btn btn-other" onclick="startOp('count')">🔢 عد العناصر</button>
                     <button class="btn btn-other" onclick="resetList()" style="background:#fee2e2; color:#ef4444;">🔄 مسح الكل</button>
                 </div>
             </div>
 
-            <!-- لوحة الخطوات -->
             <div class="step-controls" id="step-controls">
                 <div class="step-info" id="step-text">الخطوة: 1</div>
                 <div class="step-buttons">
                     <button class="btn btn-next" id="btn-next" onclick="nextStep()">الخطوة التالية ⬅️</button>
-                    <button class="btn btn-cancel" onclick="cancelOp()">إنهاء</button>
+                    <button class="btn btn-cancel" onclick="cancelOp()">إنهاء العملية</button>
                 </div>
             </div>
 
             <div class="step-explanation" id="step-explanation"></div>
 
-            <!-- الرسم والكود -->
             <div class="canvas-area" id="canvas">
                 <div class="null-node">القائمة فارغة (head = nullptr)</div>
             </div>
@@ -260,7 +265,8 @@
     <div class="section-container" id="full-code">
         <div class="section-block">
             <h2 class="section-title">📄 الكود البرمجي الشامل</h2>
-            <p class="section-subtitle">النسخة الكاملة للبرنامج (جاهزة للنسخ والتشغيل).</p>
+            <p class="section-subtitle">النسخة الكاملة للبرنامج (جميع العمليات) جاهزة للنسخ والتشغيل.</p>
+            
             <div class="editor">
                 <div class="editor-top">
                     <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
@@ -280,6 +286,7 @@ private:
 public:
     LinkedList() { head = nullptr; }
 
+    // 1. إضافة في البداية
     void insertAtBeginning(int value) {
         Node* newNode = new Node;
         newNode->data = value;
@@ -287,6 +294,7 @@ public:
         head = newNode;
     }
 
+    // 2. إضافة في النهاية
     void insertAtEnd(int value) {
         Node* newNode = new Node;
         newNode->data = value;
@@ -297,6 +305,7 @@ public:
         temp->next = newNode;
     }
 
+    // 3. إضافة في موقع محدد
     void insertAtPosition(int value, int pos) {
         if (pos == 1) { insertAtBeginning(value); return; }
         Node* newNode = new Node;
@@ -310,6 +319,7 @@ public:
         temp->next = newNode;
     }
 
+    // 4. حذف من البداية
     void deleteFromBeginning() {
         if (head == nullptr) return;
         Node* temp = head;
@@ -317,6 +327,7 @@ public:
         delete temp;
     }
 
+    // 5. حذف من النهاية
     void deleteFromEnd() {
         if (head == nullptr) return;
         if (head->next == nullptr) { delete head; head = nullptr; return; }
@@ -326,6 +337,7 @@ public:
         temp->next = nullptr;
     }
 
+    // 6. حذف حسب القيمة
     void deleteByValue(int value) {
         if (head == nullptr) return;
         if (head->data == value) { deleteFromBeginning(); return; }
@@ -340,17 +352,22 @@ public:
         delete temp;
     }
 
+    // 7. البحث عن قيمة
     void search(int value) {
         Node* temp = head;
         int pos = 1;
         while (temp != nullptr) {
-            if (temp->data == value) { cout &lt;&lt; "Found at: " &lt;&lt; pos &lt;&lt; endl; return; }
+            if (temp->data == value) {
+                cout &lt;&lt; "Found at position: " &lt;&lt; pos &lt;&lt; endl;
+                return;
+            }
             temp = temp->next;
             pos++;
         }
         cout &lt;&lt; "Not found" &lt;&lt; endl;
     }
 
+    // 8. طباعة القائمة
     void display() {
         Node* temp = head;
         while (temp != nullptr) {
@@ -360,11 +377,15 @@ public:
         cout &lt;&lt; "NULL" &lt;&lt; endl;
     }
 
+    // 9. حساب عدد العناصر
     void countNodes() {
         int count = 0;
         Node* temp = head;
-        while (temp != nullptr) { count++; temp = temp->next; }
-        cout &lt;&lt; "Total: " &lt;&lt; count &lt;&lt; endl;
+        while (temp != nullptr) {
+            count++;
+            temp = temp->next;
+        }
+        cout &lt;&lt; "Total elements: " &lt;&lt; count &lt;&lt; endl;
     }
 };</code></pre>
             </div>
@@ -377,7 +398,7 @@ public:
     <div class="section-container" id="functions">
         <div class="section-block">
             <h2 class="section-title">📚 الشرح التفصيلي للدوال</h2>
-            <p class="section-subtitle">اضغط على أي دالة لعرض الكود والشرح.</p>
+            <p class="section-subtitle">اضغط على أي دالة لعرض الكود والشرح الخاص بها.</p>
 
             <!-- 1 -->
             <div class="card">
@@ -457,7 +478,7 @@ public:
                 <div class="card-content"><div class="content-inner">
                     <div class="explanation">
                         <p><strong>الوظيفة:</strong> حذف أول عقدة.</p>
-                        <p><strong>الشرح:</strong> ننقل الرأس للعقدة التالية، ثم نحذف الأولى.</p>
+                        <p><strong>الشرح:</strong> ننقل الرأس للعقدة التالية، ثم نحذف الأولى من الذاكرة.</p>
                     </div>
                     <div class="editor"><pre><code class="language-cpp">void deleteFromBeginning() {
     if (head == nullptr) return;
@@ -587,18 +608,16 @@ public:
     </div>
 
     <!-- ==============================================
-         الجافاسكربت للمحاكي الشامل
+         سكريبت المحاكي التفاعلي
     =============================================== -->
     <script>
         let listData = []; 
         let steps = []; 
         let stepIdx = 0;
-        let opType = "";
-        let newVal = null;
-        let targetPos = 0;
+        let currentCode = "";
+        let renderState = { tempIdx: -1, prevIdx: -1, foundIdx: -1, deletingIdx: -1, newIdx: -1 };
 
-        // دالة الرسم
-        function renderList(tempIdx = -1, prevIdx = -1, foundIdx = -1, deletingIdx = -1, headIndex = 0) {
+        function drawCanvas() {
             const canvas = document.getElementById('canvas');
             canvas.innerHTML = '';
 
@@ -611,23 +630,21 @@ public:
                 const wrapper = document.createElement('div');
                 wrapper.className = 'node-wrapper';
 
-                // head
-                if (index === headIndex) {
+                if (index === 0) {
                     const h = document.createElement('div'); h.className = 'ptr-label show ptr-head'; h.innerText = 'head'; wrapper.appendChild(h);
                 }
-                // temp
-                if (index === tempIdx) {
+                if (index === renderState.tempIdx) {
                     const t = document.createElement('div'); t.className = 'ptr-label show ptr-temp'; t.innerText = 'temp'; wrapper.appendChild(t);
                 }
-                // prev
-                if (index === prevIdx) {
+                if (index === renderState.prevIdx) {
                     const p = document.createElement('div'); p.className = 'ptr-label show ptr-prev'; p.innerText = 'prev'; wrapper.appendChild(p);
                 }
 
                 const node = document.createElement('div');
                 node.className = 'node';
-                if (index === deletingIdx) node.classList.add('deleting');
-                if (index === foundIdx) node.classList.add('found');
+                if (index === renderState.deletingIdx) node.classList.add('deleting');
+                if (index === renderState.foundIdx) node.classList.add('found');
+                if (index === renderState.newIdx) node.classList.add('new-node');
                 
                 node.innerHTML = `<div class="node-data">${val}</div><div class="node-next">next</div>`;
                 wrapper.appendChild(node);
@@ -647,27 +664,27 @@ public:
             const block = document.getElementById('live-code');
             let html = '';
             code.split('\n').forEach((line, i) => {
-                if (i === highlightLine) html += `<span class="line-highlight">${line.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</span>\n`;
-                else html += `${line.replace(/</g,'&lt;').replace(/>/g,'&gt;')}\n`;
+                let safeLine = line.replace(/</g,'&lt;').replace(/>/g,'&gt;');
+                if (i === highlightLine) html += `<span class="line-highlight">${safeLine}</span>\n`;
+                else html += `${safeLine}\n`;
             });
             block.innerHTML = html;
         }
 
-        // ==========================================
-        // بناء السيناريوهات
-        // ==========================================
         function startOp(type) {
-            opType = type;
             steps = [];
             stepIdx = 0;
-            newVal = null;
-            targetPos = 0;
+            renderState = { tempIdx: -1, prevIdx: -1, foundIdx: -1, deletingIdx: -1, newIdx: -1 };
 
             document.getElementById('main-controls').style.display = 'none';
             document.getElementById('step-controls').style.display = 'flex';
             document.getElementById('step-explanation').style.display = 'block';
+            document.getElementById('btn-next').disabled = false;
 
-            if (type === 'insertBegin' || type === 'insertEnd' || type === 'insertPos' || type === 'deleteVal' || type === 'search') {
+            let newVal = null;
+            let targetPos = 0;
+
+            if (['insertBegin', 'insertEnd', 'insertPos', 'deleteVal', 'search'].includes(type)) {
                 let input = prompt("أدخل القيمة:");
                 if (!input) { cancelOp(); return; }
                 newVal = parseInt(input);
@@ -676,132 +693,154 @@ public:
                 let posInput = prompt("أدخل الموقع (يبدأ من 1):");
                 if (!posInput) { cancelOp(); return; }
                 targetPos = parseInt(posInput);
-                if (targetPos < 1) targetPos = 1;
             }
 
-            let code = "";
+            buildSteps(type, newVal, targetPos);
+            if (steps.length > 0) showStep();
+        }
+
+        function buildSteps(type, val, pos) {
             if (type === 'insertEnd') {
-                code = `void insertAtEnd(int value) {\n    Node* newNode = new Node;\n    newNode->data = value;\n    newNode->next = nullptr;\n    if (head == nullptr) { head = newNode; return; }\n    Node* temp = head;\n    while (temp->next != nullptr) { temp = temp->next; }\n    temp->next = newNode;\n}`;
+                currentCode = `void insertAtEnd(int value) {\n    Node* newNode = new Node;\n    newNode->data = value;\n    newNode->next = nullptr;\n    if (head == nullptr) { head = newNode; return; }\n    Node* temp = head;\n    while (temp->next != nullptr) { temp = temp->next; }\n    temp->next = newNode;\n}`;
                 
                 if (listData.length === 0) {
-                    steps.push({ text: "القائمة فارغة. العقدة الجديدة تصبح Head.", line: 4, draw: () => { listData.push(newVal); renderList(); } });
+                    steps.push({ text: "القائمة فارغة. العقدة الجديدة تصبح Head.", line: 4, action: () => { listData.push(val); renderState.newIdx = 0; drawCanvas(); } });
                 } else {
-                    steps.push({ text: "1. ننشئ العقدة الجديدة ونضع فيها القيمة.", line: 1, draw: () => renderList() });
-                    steps.push({ text: "2. نضع temp على الرأس.", line: 5, draw: () => renderList(0) });
+                    steps.push({ text: "1. ننشئ العقدة الجديدة (لم نربطها بعد).", line: 1, action: () => { drawCanvas(); } });
+                    steps.push({ text: "2. نضع temp على الرأس.", line: 5, action: () => { renderState.tempIdx = 0; drawCanvas(); } });
+                    
                     for (let i = 0; i < listData.length; i++) {
-                        steps.push({ text: `3. هل temp عند النهاية؟ لا، ننتقل للعقدة التالية.`, line: 7, draw: () => renderList(i + 1 < listData.length ? i + 1 : i) });
+                        steps.push({ text: `3. هل temp->next = NULL؟ لا. ننتقل للعقدة التالية.`, line: 7, action: () => { 
+                            renderState.tempIdx = i + 1 < listData.length ? i + 1 : i; 
+                            drawCanvas(); 
+                        } });
                     }
-                    steps.push({ text: "4. وصلنا لنهاية القائمة. نربط العقدة الأخيرة بالجديدة.", line: 8, draw: () => { listData.push(newVal); renderList(); } });
+                    steps.push({ text: "4. وصلنا للنهاية. نربط العقدة الجديدة.", line: 8, action: () => { 
+                        listData.push(val); 
+                        renderState.newIdx = listData.length - 1; 
+                        renderState.tempIdx = -1;
+                        drawCanvas(); 
+                    } });
                 }
             }
             
             else if (type === 'insertBegin') {
-                code = `void insertAtBeginning(int value) {\n    Node* newNode = new Node;\n    newNode->data = value;\n    newNode->next = head;\n    head = newNode;\n}`;
-                steps.push({ text: "1. ننشئ العقدة الجديدة.", line: 1, draw: () => renderList() });
-                steps.push({ text: "2. نربط الجديدة بالرأس القديم.", line: 3, draw: () => { listData.unshift(newVal); renderList(); } });
-                steps.push({ text: "3. نغير الرأس ليشير للعقدة الجديدة.", line: 4, draw: () => renderList() });
+                currentCode = `void insertAtBeginning(int value) {\n    Node* newNode = new Node;\n    newNode->data = value;\n    newNode->next = head;\n    head = newNode;\n}`;
+                steps.push({ text: "1. ننشئ العقدة الجديدة (في الانتظار).", line: 1, action: () => { drawCanvas(); } });
+                steps.push({ text: "2. نربط العقدة الجديدة بالرأس الحالي.", line: 3, action: () => { 
+                    listData.unshift(val); 
+                    renderState.newIdx = 0; 
+                    drawCanvas(); 
+                } });
+                steps.push({ text: "3. ننقل مؤشر head للعقدة الجديدة.", line: 4, action: () => { 
+                    renderState.newIdx = -1; 
+                    drawCanvas(); 
+                } });
             }
 
             else if (type === 'insertPos') {
-                code = `void insertAtPosition(int value, int pos) {\n    if (pos == 1) { insertAtBeginning(value); return; }\n    Node* newNode = new Node;\n    newNode->data = value;\n    Node* temp = head;\n    for (int i = 1; i < pos - 1 && temp != nullptr; i++) {\n        temp = temp->next;\n    }\n    newNode->next = temp->next;\n    temp->next = newNode;\n}`;
-                if (targetPos === 1) {
-                    steps.push({ text: "الموقع هو 1، نضيف في البداية.", line: 1, draw: () => { listData.unshift(newVal); renderList(); } });
-                } else if (targetPos > listData.length + 1) {
-                    steps.push({ text: "الموقع أكبر من حجم القائمة. لا يمكن الإضافة.", line: 5, draw: () => renderList() });
+                currentCode = `void insertAtPosition(int value, int pos) {\n    if (pos == 1) { insertAtBeginning(value); return; }\n    Node* newNode = new Node;\n    newNode->data = value;\n    Node* temp = head;\n    for (int i = 1; i < pos - 1 && temp != nullptr; i++) {\n        temp = temp->next;\n    }\n    newNode->next = temp->next;\n    temp->next = newNode;\n}`;
+                
+                if (pos === 1) {
+                    steps.push({ text: "الموقع 1 يعني الإضافة في البداية.", line: 1, action: () => { listData.unshift(val); renderState.newIdx = 0; drawCanvas(); } });
+                } else if (pos > listData.length + 1) {
+                    steps.push({ text: "الموقع خارج النطاق!", line: 5, action: () => drawCanvas() });
                 } else {
-                    steps.push({ text: "1. نضع temp على الرأس.", line: 4, draw: () => renderList(0) });
-                    for (let i = 1; i < targetPos - 1; i++) {
-                        steps.push({ text: `2. ننتقل بـ temp للعقدة التالية (للوصول للموقع ${targetPos - 1}).`, line: 5, draw: () => renderList(i) });
+                    steps.push({ text: "1. نضع temp على الرأس.", line: 4, action: () => { renderState.tempIdx = 0; drawCanvas(); } });
+                    for (let i = 1; i < pos - 1; i++) {
+                        steps.push({ text: `2. نتحرك بـ temp للوصول للموقع ${pos - 1}.`, line: 5, action: () => { renderState.tempIdx = i; drawCanvas(); } });
                     }
-                    steps.push({ text: "3. نربط الجديدة بالتي تلي temp.", line: 8, draw: () => { listData.splice(targetPos - 1, 0, newVal); renderList(targetPos - 1); } });
-                    steps.push({ text: "4. نربط temp بالعقدة الجديدة.", line: 9, draw: () => renderList(targetPos - 1) });
+                    steps.push({ text: "3. ننشئ العقدة ونربطها بالتي تلي temp.", line: 7, action: () => { 
+                        listData.splice(pos - 1, 0, val); 
+                        renderState.newIdx = pos - 1; 
+                        drawCanvas(); 
+                    } });
+                    steps.push({ text: "4. نربط temp بالعقدة الجديدة.", line: 8, action: () => { 
+                        renderState.newIdx = -1; 
+                        drawCanvas(); 
+                    } });
                 }
             }
 
             else if (type === 'deleteBegin') {
-                code = `void deleteFromBeginning() {\n    if (head == nullptr) return;\n    Node* temp = head;\n    head = head->next;\n    delete temp;\n}`;
+                currentCode = `void deleteFromBeginning() {\n    if (head == nullptr) return;\n    Node* temp = head;\n    head = head->next;\n    delete temp;\n}`;
                 if (listData.length === 0) {
-                    steps.push({ text: "القائمة فارغة!", line: 1, draw: () => renderList() });
+                    steps.push({ text: "القائمة فارغة!", line: 1, action: () => drawCanvas() });
                 } else {
-                    steps.push({ text: "1. نضع temp على العقدة التي سنحذفها.", line: 2, draw: () => renderList(0) });
-                    steps.push({ text: "2. ننقل head للعقدة التالية.", line: 3, draw: () => renderList(-1, -1, -1, -1, 1) });
-                    steps.push({ text: "3. نحذف temp.", line: 4, draw: () => { listData.shift(); renderList(); } });
+                    steps.push({ text: "1. نضع temp على العقدة الأولى.", line: 2, action: () => { renderState.tempIdx = 0; drawCanvas(); } });
+                    steps.push({ text: "2. ننقل head للعقدة التالية.", line: 3, action: () => { renderState.tempIdx = -1; drawCanvas(); } });
+                    steps.push({ text: "3. نحذف العقدة.", line: 4, action: () => { 
+                        renderState.deletingIdx = 0; 
+                        drawCanvas(); 
+                        setTimeout(() => {
+                            listData.shift(); 
+                            renderState.deletingIdx = -1;
+                            drawCanvas();
+                        }, 500); 
+                    } });
                 }
             }
 
             else if (type === 'deleteEnd') {
-                code = `void deleteFromEnd() {\n    if (head == nullptr) return;\n    if (head->next == nullptr) { delete head; head = nullptr; return; }\n    Node* temp = head;\n    while (temp->next->next != nullptr) { temp = temp->next; }\n    delete temp->next;\n    temp->next = nullptr;\n}`;
-                if (listData.length === 0) steps.push({ text: "القائمة فارغة!", line: 1, draw: () => renderList() });
-                else if (listData.length === 1) steps.push({ text: "هناك عقدة واحدة، نحذفها.", line: 2, draw: () => { listData.pop(); renderList(); } });
+                currentCode = `void deleteFromEnd() {\n    if (head == nullptr) return;\n    if (head->next == nullptr) { delete head; head = nullptr; return; }\n    Node* temp = head;\n    while (temp->next->next != nullptr) { temp = temp->next; }\n    delete temp->next;\n    temp->next = nullptr;\n}`;
+                if (listData.length === 0) steps.push({ text: "القائمة فارغة!", line: 1, action: () => drawCanvas() });
+                else if (listData.length === 1) steps.push({ text: "عقدة واحدة. نحذفها.", line: 2, action: () => { 
+                    renderState.deletingIdx = 0; drawCanvas(); 
+                    setTimeout(() => { listData.pop(); renderState.deletingIdx = -1; drawCanvas(); }, 500); 
+                } });
                 else {
-                    steps.push({ text: "1. نضع temp على الرأس.", line: 3, draw: () => renderList(0) });
+                    steps.push({ text: "1. نضع temp على الرأس.", line: 3, action: () => { renderState.tempIdx = 0; drawCanvas(); } });
                     for (let i = 0; i < listData.length - 2; i++) {
-                        steps.push({ text: "2. نمر بـ temp حتى نصل للعقدة قبل الأخيرة.", line: 4, draw: () => renderList(i + 1) });
+                        steps.push({ text: "2. نمر بـ temp حتى العقدة قبل الأخيرة.", line: 4, action: () => { renderState.tempIdx = i + 1; drawCanvas(); } });
                     }
-                    steps.push({ text: "3. نحذف العقدة التي تلي temp.", line: 5, draw: () => renderList(listData.length - 2, -1, -1, listData.length - 1) });
-                    steps.push({ text: "4. نجعل temp->next = NULL.", line: 6, draw: () => { listData.pop(); renderList(listData.length - 1); } });
+                    steps.push({ text: "3. نحذف العقدة الأخيرة.", line: 5, action: () => { 
+                        renderState.deletingIdx = listData.length - 1; drawCanvas(); 
+                        setTimeout(() => { listData.pop(); renderState.deletingIdx = -1; drawCanvas(); }, 500);
+                    } });
                 }
             }
 
             else if (type === 'deleteVal') {
-                code = `void deleteByValue(int value) {\n    if (head == nullptr) return;\n    if (head->data == value) { deleteFromBeginning(); return; }\n    Node* temp = head;\n    Node* prev = nullptr;\n    while (temp != nullptr && temp->data != value) {\n        prev = temp;\n        temp = temp->next;\n    }\n    if (temp == nullptr) return;\n    prev->next = temp->next;\n    delete temp;\n}`;
-                if (listData.length === 0) steps.push({ text: "القائمة فارغة!", line: 1, draw: () => renderList() });
+                currentCode = `void deleteByValue(int value) {\n    if (head == nullptr) return;\n    if (head->data == value) { deleteFromBeginning(); return; }\n    Node* temp = head;\n    Node* prev = nullptr;\n    while (temp != nullptr && temp->data != value) {\n        prev = temp;\n        temp = temp->next;\n    }\n    if (temp == nullptr) return;\n    prev->next = temp->next;\n    delete temp;\n}`;
+                if (listData.length === 0) steps.push({ text: "القائمة فارغة!", line: 1, action: () => drawCanvas() });
                 else {
-                    steps.push({ text: "1. نضع temp على الرأس، و prev = NULL.", line: 3, draw: () => renderList(0) });
+                    steps.push({ text: "1. نضع temp على الرأس و prev = NULL.", line: 3, action: () => { renderState.tempIdx = 0; drawCanvas(); } });
                     let found = false;
                     for (let i = 0; i < listData.length; i++) {
-                        steps.push({ text: `2. هل القيمة ${newVal} تساوي ${listData[i]}؟`, line: 5, draw: () => renderList(i, i - 1) });
-                        if (listData[i] == newVal) {
-                            steps.push({ text: "3. وجدنا القيمة! السابقة تتخطى temp.", line: 9, draw: () => renderList(i, i - 1, -1, i) });
-                            steps.push({ text: "4. نحذف العقدة.", line: 10, draw: () => { listData.splice(i, 1); renderList(); } });
+                        steps.push({ text: `2. هل القيمة ${val} تساوي ${listData[i]}؟`, line: 5, action: () => { renderState.tempIdx = i; renderState.prevIdx = i - 1; drawCanvas(); } });
+                        if (listData[i] == val) {
+                            steps.push({ text: "3. وجدنا القيمة! السابقة تتخطى temp.", line: 9, action: () => { 
+                                renderState.deletingIdx = i; 
+                                renderState.foundIdx = i;
+                                drawCanvas(); 
+                            } });
+                            steps.push({ text: "4. نحذف العقدة.", line: 10, action: () => { 
+                                setTimeout(() => { listData.splice(i, 1); renderState = { tempIdx: -1, prevIdx: -1, foundIdx: -1, deletingIdx: -1, newIdx: -1 }; drawCanvas(); }, 500);
+                            } });
                             found = true;
                             break;
                         }
-                        steps.push({ text: "4. ليست هي. ننقل prev و temp خطوة.", line: 6, draw: () => renderList(i + 1, i) });
+                        steps.push({ text: "4. ليست هي. ننقل prev و temp.", line: 6, action: () => { renderState.tempIdx = i + 1; renderState.prevIdx = i; drawCanvas(); } });
                     }
-                    if (!found) steps.push({ text: "لم نجد القيمة في القائمة.", line: 8, draw: () => renderList() });
+                    if (!found) steps.push({ text: "لم نجد القيمة في القائمة.", line: 8, action: () => { renderState.tempIdx = -1; renderState.prevIdx = -1; drawCanvas(); } });
                 }
             }
 
             else if (type === 'search') {
-                code = `void search(int value) {\n    Node* temp = head;\n    int pos = 1;\n    while (temp != nullptr) {\n        if (temp->data == value) { cout << "Found"; return; }\n        temp = temp->next;\n        pos++;\n    }\n    cout << "Not found";\n}`;
-                steps.push({ text: "نبدأ البحث من الرأس.", line: 1, draw: () => renderList(0) });
+                currentCode = `void search(int value) {\n    Node* temp = head;\n    int pos = 1;\n    while (temp != nullptr) {\n        if (temp->data == value) { cout << "Found"; return; }\n        temp = temp->next;\n        pos++;\n    }\n    cout << "Not found";\n}`;
+                steps.push({ text: "نبدأ البحث من الرأس.", line: 1, action: () => { renderState.tempIdx = 0; drawCanvas(); } });
                 let found = false;
                 for (let i = 0; i < listData.length; i++) {
-                    steps.push({ text: `هل القيمة المطلوبة (${newVal}) تساوي ${listData[i]}؟`, line: 3, draw: () => renderList(i) });
-                    if (listData[i] == newVal) {
-                        steps.push({ text: "✅ تم العثور على القيمة!", line: 4, draw: () => renderList(-1, -1, i) });
+                    steps.push({ text: `هل القيمة ${val} تساوي ${listData[i]}؟`, line: 3, action: () => { renderState.tempIdx = i; drawCanvas(); } });
+                    if (listData[i] == val) {
+                        steps.push({ text: "✅ تم العثور على القيمة!", line: 4, action: () => { renderState.foundIdx = i; renderState.tempIdx = -1; drawCanvas(); } });
                         found = true;
                         break;
                     }
-                    steps.push({ text: "لا، ننتقل للعقدة التالية.", line: 5, draw: () => renderList(i + 1) });
+                    steps.push({ text: "لا، ننتقل للعقدة التالية.", line: 5, action: () => { renderState.tempIdx = i + 1 < listData.length ? i + 1 : -1; drawCanvas(); } });
                 }
-                if (!found) steps.push({ text: "❌ لم يتم العثور على القيمة.", line: 8, draw: () => renderList() });
+                if (!found) steps.push({ text: "❌ لم يتم العثور على القيمة.", line: 8, action: () => { renderState.tempIdx = -1; drawCanvas(); } });
             }
-
-            else if (type === 'display') {
-                code = `void display() {\n    Node* temp = head;\n    while (temp != nullptr) {\n        cout << temp->data << " -> ";\n        temp = temp->next;\n    }\n    cout << "NULL";\n}`;
-                steps.push({ text: "نضع temp على الرأس للبدء بالطباعة.", line: 1, draw: () => renderList(0) });
-                for (let i = 0; i < listData.length; i++) {
-                    steps.push({ text: `نطبع قيمة العقدة: ${listData[i]}`, line: 3, draw: () => renderList(i) });
-                    steps.push({ text: "ننتقل للعقدة التالية.", line: 4, draw: () => renderList(i + 1 < listData.length ? i + 1 : -1) });
-                }
-                steps.push({ text: "انتهت القائمة، نطبع NULL.", line: 6, draw: () => renderList() });
-            }
-
-            else if (type === 'count') {
-                code = `void countNodes() {\n    int count = 0;\n    Node* temp = head;\n    while (temp != nullptr) {\n        count++;\n        temp = temp->next;\n    }\n    cout << count;\n}`;
-                steps.push({ text: "نضع temp على الرأس، والعداد = 0.", line: 1, draw: () => renderList(0) });
-                for (let i = 0; i < listData.length; i++) {
-                    steps.push({ text: `نزيد العداد ليصبح ${i + 1}.`, line: 4, draw: () => renderList(i) });
-                    steps.push({ text: "ننتقل للعقدة التالية.", line: 5, draw: () => renderList(i + 1 < listData.length ? i + 1 : -1) });
-                }
-                steps.push({ text: `انتهينا. العدد الإجمالي هو ${listData.length}.`, line: 7, draw: () => renderList() });
-            }
-
-            steps.code = code;
-            if(steps.length > 0) showStep();
-            else cancelOp();
         }
 
         function showStep() {
@@ -813,8 +852,8 @@ public:
             let s = steps[stepIdx];
             document.getElementById('step-text').innerHTML = `الخطوة: ${stepIdx + 1} / ${steps.length}`;
             document.getElementById('step-explanation').innerText = s.text;
-            updateCode(steps.code, s.line);
-            s.draw();
+            updateCode(currentCode, s.line);
+            s.action();
         }
 
         function nextStep() { stepIdx++; showStep(); }
@@ -825,18 +864,27 @@ public:
             document.getElementById('step-explanation').style.display = 'none';
             document.getElementById('btn-next').disabled = false;
             document.getElementById('live-code').innerHTML = '// اختر عملية للبدء...';
-            renderList();
+            renderState = { tempIdx: -1, prevIdx: -1, foundIdx: -1, deletingIdx: -1, newIdx: -1 };
+            drawCanvas();
         }
 
-        function resetList() { listData = []; cancelOp(); }
-        
-        function toggleCard(h) {
-            const c = h.parentElement;
-            document.querySelectorAll('.card').forEach(x => { if (x !== c) x.classList.remove('active'); });
-            c.classList.toggle('active');
+        function resetList() {
+            if(confirm("هل أنت متأكد من مسح جميع العناصر؟")) {
+                listData = [];
+                cancelOp();
+            }
         }
 
-        // التمرير النشط
+        // دالة الأكورديون للشرح
+        function toggleCard(header) {
+            const card = header.parentElement;
+            document.querySelectorAll('.card').forEach(c => {
+                if (c !== card) c.classList.remove('active');
+            });
+            card.classList.toggle('active');
+        }
+
+        // التمرير النشط للشريط
         window.addEventListener('scroll', () => {
             let curr = "";
             document.querySelectorAll('.section-container').forEach(s => {
@@ -848,7 +896,8 @@ public:
             });
         });
 
-        renderList();
+        // البدء
+        drawCanvas();
     </script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js"></script>
